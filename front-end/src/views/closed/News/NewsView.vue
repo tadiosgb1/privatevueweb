@@ -1,10 +1,9 @@
-
 <template>
   <div class="p-6 bg-gray-50 min-h-screen text-sm text-gray-800 relative">
     <!-- Loading -->
     <Loading :visible="loading" message="Loading News..." />
 
-    <!-- Page Header -->
+    <!-- Header -->
     <div class="flex items-center justify-between mb-6 border-b pb-4 border-gray-200">
       <h1 class="text-lg font-bold text-gray-800">News</h1>
       <button @click="openAddModal" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-medium shadow-md flex items-center space-x-1 text-sm">
@@ -15,118 +14,99 @@
       </button>
     </div>
 
-    <!-- Search + Page Size -->
+    <!-- Search + PageSize -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
       <input v-model="searchQuery" @input="fetchItems(1)" type="text" placeholder="Search..."
         class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
       <div class="flex items-center gap-2 text-sm text-gray-600">
         <label>Show</label>
         <select v-model="pageSize" @change="fetchItems(1)" class="border border-gray-300 rounded-lg px-2 py-1 text-sm bg-white focus:ring-green-500 focus:border-green-500">
-          <option v-for="size in [5,10,20,50,100]" :key="size" :value="size">{{ size }}</option>
+          <option v-for="size in [3,6,9,12,15,100]" :key="size" :value="size">{{ size }}</option>
         </select>
         <span>entries</span>
       </div>
     </div>
 
-    <!-- Desktop Table -->
-    <div class="bg-white overflow-hidden rounded-xl border border-gray-200 hidden md:block">
-      <div class="overflow-x-auto">
-        <table class="min-w-full text-sm divide-y divide-gray-200">
-          <thead class="bg-gray-100 text-gray-700 uppercase text-xs font-semibold">
-            <tr>
-              <th class="px-6 py-3 text-left">#</th>
-              <th class="px-6 py-3 text-left">Title</th><th class="px-6 py-3 text-left">Content</th><th class="px-6 py-3 text-left">Author</th><th class="px-6 py-3 text-left">Date</th><th class="px-6 py-3 text-left">Category</th><th class="px-6 py-3 text-left">Image</th>
-              <th class="px-6 py-3 text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
-            <tr v-for="(item, index) in items" :key="item.id" class="hover:bg-green-50 transition duration-150">
-              <td class="px-6 py-4">{{ index + 1 }}</td>
-              <td class="px-6 py-4 whitespace-nowrap">{{ item.title }}</td><td class="px-6 py-4 whitespace-nowrap">{{ item.content }}</td><td class="px-6 py-4 whitespace-nowrap">{{ item.author }}</td><td class="px-6 py-4 whitespace-nowrap">{{ item.date }}</td><td class="px-6 py-4 whitespace-nowrap">{{ item.category }}</td><td class="px-6 py-4 whitespace-nowrap">{{ item.image }}</td>
-              <td class="px-6 py-4 text-center space-x-3">
-                <button @click="viewDetails(item.id)" class="text-green-500 hover:text-green-700"><i class="fas fa-eye"></i></button>
-                <button @click="editItem(item)" class="text-blue-500 hover:text-blue-700"><i class="fas fa-edit"></i></button>
-                <button @click="openDeleteModal(item.id)" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
-              </td>
-            </tr>
-            <tr v-if="items.length === 0">
-              <td colspan="8" class="text-center py-6 text-gray-400 italic">No data found.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Mobile Cards -->
-    <div class="md:hidden space-y-4">
-      <div v-for="(item, index) in items" :key="item.id" class="bg-white border border-gray-200 rounded-xl shadow p-4">
-        <div class="flex justify-between mb-3">
-          <h2 class="font-bold text-gray-800">News #{{ index + 1 }}</h2>
-          <div class="flex gap-3 text-sm">
-            <button @click="viewDetails(item.id)" class="text-green-500 hover:text-green-700"><i class="fas fa-eye"></i></button>
-            <button @click="editItem(item)" class="text-blue-500 hover:text-blue-700"><i class="fas fa-edit"></i></button>
-            <button @click="openDeleteModal(item.id)" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+    <!-- Grid of News -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div v-for="(item, index) in items" :key="item.id" class="bg-white p-4 rounded-xl border border-gray-200 shadow hover:shadow-lg transition duration-150">
+        <div class="text-xs text-gray-500 mb-2">#{{ index + 1 }}</div>
+    <!-- Image & Video Row -->
+        <div class="flex gap-2 mb-3">
+          <div class="w-1/2">
+            <img
+              v-if="item.image"
+              :src="item.image"
+              alt="News Image"
+              class="w-full h-32 object-cover rounded-lg cursor-zoom-in"
+              @click="zoomImage = item.image"
+            />
+          </div>
+          <div class="w-1/2">
+            <video
+              v-if="item.video"
+              :src="item.video"
+              controls
+              class="w-full h-32 rounded-lg object-cover"
+            ></video>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-y-1 text-sm text-gray-700">
-          
-            <div class="col-span-2">
-              <span class="font-medium text-gray-600">Title:</span>
-              {{ item.title }}
-            </div>
-            <div class="col-span-2">
-              <span class="font-medium text-gray-600">Content:</span>
-              {{ item.content }}
-            </div>
-            <div class="col-span-2">
-              <span class="font-medium text-gray-600">Author:</span>
-              {{ item.author }}
-            </div>
-            <div class="col-span-2">
-              <span class="font-medium text-gray-600">Date:</span>
-              {{ item.date }}
-            </div>
-            <div class="col-span-2">
-              <span class="font-medium text-gray-600">Category:</span>
-              {{ item.category }}
-            </div>
-            <div class="col-span-2">
-              <span class="font-medium text-gray-600">Image:</span>
-              {{ item.image }}
-            </div>
+        <div class="flex flex-row space-x-12">
+           <h2 class="text-lg font-semibold text-gray-800 mb-2">{{ item.title }}</h2>
+<!-- Category -->
+        <div class="mb-3 text-sm text-gray-700">
+          <span class="font-semibold">Category:</span> {{ item.category }}
+        </div>
+        </div>
+       
+        <!-- Content with More/Less -->
+        <p class="text-gray-600 mb-3">
+          {{ isExpanded(item.id) ? item.content : truncate(item.content) }}
+          <button v-if="item.content && item.content.length > 100" @click="toggleExpand(item.id)" class="text-green-600 hover:text-green-800 text-xs ml-1">
+            {{ isExpanded(item.id) ? 'Less' : 'More' }}
+          </button>
+        </p>
+
+    
+
+        
+
+        <!-- Actions -->
+        <div class="flex justify-end space-x-4 text-lg">
+          <button @click="editItem(item)" class="text-blue-500 hover:text-blue-700"><i class="fas fa-edit"></i></button>
+          <button @click="openDeleteModal(item.id)" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
         </div>
       </div>
-      <p v-if="items.length === 0" class="text-center text-gray-400 py-6 italic">No data found.</p>
+
+      <div v-if="items.length === 0" class="col-span-full text-center text-gray-400 italic py-10">
+        No data found.
+      </div>
     </div>
 
     <!-- Pagination -->
     <div class="flex items-center justify-between mt-6 text-sm text-gray-600">
       <span>
-        Showing {{ (currentPage - 1) * pageSize + 1 }} 
-        to {{ Math.min(currentPage * pageSize, count) }} 
-        of {{ count }} total entries
+        Showing {{ (currentPage-1)*pageSize+1 }} to {{ Math.min(currentPage*pageSize,count) }} of {{ count }} total entries
       </span>
       <div class="flex items-center gap-2">
-        <button @click="fetchItems(currentPage - 1)" :disabled="!previousPage"
-          class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150">← Previous</button>
+        <button @click="fetchItems(currentPage-1)" :disabled="!previousPage" class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150">← Previous</button>
         <span class="px-3 py-1 bg-green-600 text-white rounded-lg font-medium">{{ currentPage }}</span>
-        <button @click="fetchItems(currentPage + 1)" :disabled="!nextPage"
-          class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150">Next →</button>
+        <button @click="fetchItems(currentPage+1)" :disabled="!nextPage" class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150">Next →</button>
       </div>
     </div>
 
-    <!-- Add/Edit Modal -->
+    <!-- Modals -->
     <add-news v-if="showModal && !editMode" :data="selectedItem" @close="showModal=false" @saved="fetchItems"/>
     <edit-news v-if="showModal && editMode" :data="selectedItem" @close="showModal=false" @saved="fetchItems"/>
+    <delete-confirm-modal :visible="deleteModalVisible" title="Delete News" message="Are you sure you want to delete this News?" @confirm="confirmDelete" @cancel="deleteModalVisible=false" />
 
-    <!-- Delete Confirmation Modal -->
-    <delete-confirm-modal 
-      :visible="deleteModalVisible"
-      title="Delete News"
-      message="Are you sure you want to delete this News?"
-      @confirm="confirmDelete"
-      @cancel="deleteModalVisible=false"
-    />
+    <!-- Image Zoom Modal -->
+    <div v-if="zoomImage" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+      <div class="relative">
+        <button @click="zoomImage = null" class="absolute top-2 right-2 text-white text-3xl">&times;</button>
+        <img :src="zoomImage" class="max-w-full max-h-screen rounded-lg shadow-lg" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -138,7 +118,6 @@ import DeleteConfirmModal from "@/components/DeleteConfirmModal.vue";
 
 export default {
   components: { AddNews, EditNews, Loading, DeleteConfirmModal },
-
   data() {
     return {
       items: [],
@@ -146,7 +125,7 @@ export default {
       nextPage: null,
       previousPage: null,
       currentPage: 1,
-      pageSize: 10,
+      pageSize: 3,
       searchQuery: "",
       showModal: false,
       editMode: false,
@@ -154,9 +133,10 @@ export default {
       loading: false,
       deleteModalVisible: false,
       deleteId: null,
+      expandedContents: {},
+      zoomImage: null
     };
   },
-
   methods: {
     async fetchItems(page = 1) {
       this.loading = true;
@@ -164,35 +144,56 @@ export default {
       const params = { page: this.currentPage, page_size: this.pageSize, search: this.searchQuery };
       try {
         const response = await this.$apiGet('/news', params);
-        this.items = response.data;
+        this.items = response.data || [];
         this.count = response.count || 0;
         this.nextPage = response.next || null;
         this.previousPage = response.previous || null;
-      } catch(e) { console.error(e); }
-      finally { this.loading = false; }
+
+        // Initialize expandedContents for new items
+        this.items.forEach(item => {
+          if (!(item.id in this.expandedContents)) {
+            this.expandedContents[item.id] = false;
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      } finally {
+        this.loading = false;
+      }
     },
-
-    openAddModal() { this.editMode = false; this.selectedItem = null; this.showModal = true; },
-    editItem(item) { this.editMode = true; this.selectedItem = item; this.showModal = true; },
-    
-    // Navigate using static route name
-    viewDetails(id) { 
-      this.$router.push({ name: 'News-detail', params: { id } });
+    truncate(text) {
+      if (!text) return '';
+      return text.length > 100 ? text.substring(0, 100) + '...' : text;
     },
-
-    openDeleteModal(id) { this.deleteId = id; this.deleteModalVisible = true; },
-
-    // Delete with toast
+    toggleExpand(id) {
+      this.expandedContents[id] = !this.expandedContents[id];
+    },
+    isExpanded(id) {
+      return !!this.expandedContents[id];
+    },
+    openAddModal() {
+      this.editMode = false;
+      this.selectedItem = null;
+      this.showModal = true;
+    },
+    editItem(item) {
+      this.editMode = true;
+      this.selectedItem = item;
+      this.showModal = true;
+    },
+    openDeleteModal(id) {
+      this.deleteId = id;
+      this.deleteModalVisible = true;
+    },
     async confirmDelete() {
       const res = await this.$apiDelete('/news', this.deleteId);
-      if(res) {
-        this.$root.$refs.toast.showToast('News deleted successfully', 'success');
-      }
+      if (res) this.$root.$refs.toast.showToast('News deleted successfully', 'success');
       this.deleteModalVisible = false;
       this.fetchItems(this.currentPage);
-    },
+    }
   },
-
-  mounted() { this.fetchItems(); }
+  mounted() {
+    this.fetchItems();
+  }
 };
 </script>

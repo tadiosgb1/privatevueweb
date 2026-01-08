@@ -163,7 +163,7 @@ export default {
       this.currentPage = page;
       const params = { page: this.currentPage, page_size: this.pageSize, search: this.searchQuery };
       try {
-        const response = await this.$apiGet('/user', params);
+        const response = await this.$apiGet('/users', params);
         this.items = response.data;
         this.count = response.count || 0;
         this.nextPage = response.next || null;

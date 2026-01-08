@@ -1,96 +1,122 @@
 <template>
-  <div class="min-h-screen bg-gray-50 text-gray-800">
-
-    <!-- HEADER -->
+  <div class="min-h-screen bg-white">
     <Header />
 
-    <!-- HERO / PAGE TITLE -->
-    <section class="relative bg-gradient-to-r from-green-600 via-green-500 to-green-400 py-28 text-center text-white">
-      <div class="absolute inset-0 bg-black opacity-25"></div>
-      <div class="relative z-10 max-w-4xl mx-auto px-6">
-        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Contact Us</h1>
-        <p class="text-lg md:text-xl opacity-90 max-w-3xl mx-auto">
-          Have questions or need assistance? Our team is here to help.
-        </p>
-      </div>
-    </section>
-
-    <!-- CONTACT FORM & INFO -->
-    <section class="py-20 max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
-
-      <!-- CONTACT FORM -->
-      <div class="bg-white p-8 rounded-2xl shadow-lg">
-        <h2 class="text-2xl font-bold mb-6 text-green-700">Get in Touch</h2>
-
-        <form @submit.prevent="submitForm" class="space-y-4">
-          <div>
-            <label class="block text-gray-700 font-medium mb-1">Full Name</label>
-            <input v-model="form.name" type="text" placeholder="Your Name" class="input" required />
-          </div>
-
-          <div>
-            <label class="block text-gray-700 font-medium mb-1">Email</label>
-            <input v-model="form.email" type="email" placeholder="you@example.com" class="input" required />
-          </div>
-
-          <div>
-            <label class="block text-gray-700 font-medium mb-1">Subject</label>
-            <input v-model="form.subject" type="text" placeholder="Subject" class="input" required />
-          </div>
-
-          <div>
-            <label class="block text-gray-700 font-medium mb-1">Message</label>
-            <textarea v-model="form.message" rows="5" placeholder="Your message..." class="input" required></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition w-full"
-          >
-            Send Message
-          </button>
-        </form>
-      </div>
-
-      <!-- CONTACT INFO -->
-      <div class="space-y-6">
-        <div class="bg-white p-8 rounded-2xl shadow-lg">
-          <h3 class="text-xl font-bold mb-4 text-green-700">Address</h3>
-          <p class="text-gray-700 mb-2">Addis Ababa,Ethiopia and Mekelle Ethiopia</p>
-          <p class="text-gray-700 mb-2">info@sophortechnologies.com</p>
-          <p class="text-gray-700"> +251998890220</p>
+    <main class="pt-32 pb-24 px-6">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="mb-20 animate-fade-in">
+          <h1 class="text-xs font-black uppercase tracking-[0.5em] text-orange-600 mb-4">Contact</h1>
+          <h2 class="text-5xl md:text-7xl font-black text-slate-900 tracking-tighter italic leading-tight">
+            Ready to <span class="text-orange-500">Amplify</span> <br />Your Business?
+          </h2>
         </div>
 
-        <!-- Optional: Google Maps Embed -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!..." 
-            class="w-full h-64 border-0" 
-            allowfullscreen="" 
-            loading="lazy"
-          ></iframe>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          
+          <div class="lg:col-span-4 space-y-12">
+            <p class="text-xl text-slate-500 font-medium leading-relaxed">
+              Whether you're a startup or an enterprise, Ant provides the tools to manage your B2B ecosystem with precision.
+            </p>
+
+            <div class="space-y-10">
+              <div class="group flex items-start">
+                <div class="w-12 h-12 bg-slate-50 text-orange-600 rounded-xl flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-all duration-500">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                </div>
+                <div class="ml-6">
+                  <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400">Direct Email</h4>
+                  <p class="text-lg font-bold text-slate-900">hello@ant-b2b.com</p>
+                </div>
+              </div>
+
+              <div class="group flex items-start">
+                <div class="w-12 h-12 bg-slate-50 text-orange-600 rounded-xl flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-all duration-500">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <div class="ml-6">
+                  <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400">Our Location</h4>
+                  <p class="text-lg font-bold text-slate-900">Addis Ababa, Ethiopia</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="bg-slate-50 rounded-[3rem] p-8 md:p-14 border border-slate-100 shadow-sm relative overflow-hidden">
+              <form @submit.prevent="submitContact" class="relative z-10 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div class="space-y-3">
+                    <label class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-900 ml-1">Your Full Name</label>
+                    <input 
+                      v-model="form.name" 
+                      type="text" 
+                      placeholder="e.g. Tadesse Berhe"
+                      required
+                      class="w-full bg-white rounded-2xl px-6 py-5 border-none focus:ring-2 focus:ring-orange-500 transition-all text-slate-900 shadow-sm"
+                    />
+                  </div>
+                  <div class="space-y-3">
+                    <label class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-900 ml-1">Email Address</label>
+                    <input 
+                      v-model="form.email" 
+                      type="email" 
+                      placeholder="name@company.com"
+                      required
+                      class="w-full bg-white rounded-2xl px-6 py-5 border-none focus:ring-2 focus:ring-orange-500 transition-all text-slate-900 shadow-sm"
+                    />
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <label class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-900 ml-1">Phone Number (Optional)</label>
+                  <input 
+                    v-model="form.phone" 
+                    type="tel" 
+                    placeholder="+251 ..."
+                    class="w-full bg-white rounded-2xl px-6 py-5 border-none focus:ring-2 focus:ring-orange-500 transition-all text-slate-900 shadow-sm"
+                  />
+                </div>
+
+                <div class="space-y-3">
+                  <label class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-900 ml-1">Message</label>
+                  <textarea 
+                    v-model="form.message" 
+                    rows="6" 
+                    placeholder="Tell us about your business goals..."
+                    required
+                    class="w-full bg-white rounded-2xl px-6 py-5 border-none focus:ring-2 focus:ring-orange-500 transition-all text-slate-900 shadow-sm resize-none"
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit" 
+                  :disabled="loading"
+                  class="group w-full md:w-auto px-12 py-5 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-[0.3em] transition-all hover:bg-orange-600 hover:shadow-2xl hover:shadow-orange-500/30 active:scale-95 disabled:opacity-50"
+                >
+                  <div class="flex items-center justify-center">
+                    <span v-if="!loading">Initialize Contact</span>
+                    <span v-else class="flex items-center">
+                      <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                      Sending...
+                    </span>
+                    <svg v-if="!loading" class="w-4 h-4 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </div>
+                </button>
+
+                <transition name="fade">
+                  <p v-if="feedback" class="mt-4 text-center font-bold italic" :class="isError ? 'text-red-500' : 'text-orange-600'">
+                    {{ feedback }}
+                  </p>
+                </transition>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
+    </main>
 
-    </section>
-
-    <!-- CTA SECTION -->
-    <section class="bg-green-600 text-white py-16 text-center">
-      <h2 class="text-3xl font-bold mb-4">Ready to streamline your property management?</h2>
-      <p class="max-w-2xl mx-auto opacity-90">
-        Contact us today and see how PMS Suite can transform your real estate operations.
-      </p>
-      <router-link
-        to="/register"
-        class="mt-6 inline-block bg-white text-green-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
-      >
-        Get Started
-      </router-link>
-    </section>
-
-    <!-- FOOTER -->
     <Footer />
-
   </div>
 </template>
 
@@ -99,42 +125,70 @@ import Header from "./header.vue";
 import Footer from "./footer.vue";
 
 export default {
-  components: { Header, Footer },
+  name: "ContactPage",
+  components: {
+    Header,
+    Footer
+  },
+  props: ['data'], // Accepting data if passed from a parent
   data() {
     return {
+      loading: false,
+      feedback: '',
+      isError: false,
       form: {
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      },
+        name: this.data?.name || '',
+        email: this.data?.email || '',
+        phone: this.data?.phone || '',
+        message: this.data?.message || ''
+      }
     };
   },
   methods: {
-    async submitForm() {
+    async submitContact() {
+      this.loading = true;
+      this.feedback = '';
+      this.isError = false;
+      
       try {
-        const res = await fetch("https://your-api.com/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(this.form),
-        });
-
-        if (res.ok) {
-          alert("Message sent successfully!");
-          this.form = { name: "", email: "", subject: "", message: "" };
-        } else {
-          alert("Failed to send message. Please try again.");
+        // As requested: using this.$apiPost
+        const res = await this.$apiPost("/contact", this.form);
+        
+        if (res) {
+          this.feedback = "Transmission Successful. Our team will reach out shortly.";
+          this.resetForm();
         }
-      } catch (err) {
-        alert("Network error. Please try again later.");
+      } catch (error) {
+        this.isError = true;
+        this.feedback = "System Error: Please check your connection and try again.";
+        console.error("Post Error:", error);
+      } finally {
+        this.loading = false;
+        // Auto-hide feedback after 6 seconds
+        setTimeout(() => { this.feedback = ''; }, 6000);
       }
     },
-  },
+    resetForm() {
+      this.form = { name: '', email: '', phone: '', message: '' };
+    }
+  }
 };
 </script>
 
 <style scoped>
-.input {
-  @apply border border-gray-300 rounded-lg p-3 w-full focus:outline-none focus:ring-2 focus:ring-green-400;
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.5s;
+}
+.fade-enter, .fade-leave-to {
+  opacity: 0;
 }
 </style>

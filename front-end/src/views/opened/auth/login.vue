@@ -1,16 +1,11 @@
 <template>
   <div class="min-h-screen flex flex-col bg-gradient-to-r from-blue-50 via-white to-green-50">
-    <!-- Header -->
-    <Header />
-
-    <!-- Login Section -->
     <section class="flex-1 flex items-center justify-center py-20 ">
       <div class="bg-white rounded-2xl w-full max-w-md p-8 border border-gray-300 mt-16 ">
         <!-- Title -->
         <h2 class="text-3xl font-bold text-center mb-6 text-green-700">
           Login
         </h2>
-
         <!-- Form -->
         <form @submit.prevent="login" class="space-y-5">
           <!-- Email -->
@@ -87,18 +82,15 @@
       </div>
     </section>
 
-    <!-- Footer -->
-    <Footer />
+
   </div>
 </template>
 
 <script>
-import Header from '../landing/header.vue';
-import Footer from '../landing/footer.vue';
 
 export default {
   name: "LoginPage",
-  components: { Header, Footer },
+
   data() {
     return {
       form: { email: "", password: "" },
@@ -112,15 +104,12 @@ export default {
       this.loading = true;
       try {
         const payload = { ...this.form };
-        const response = await this.$apiPost("/token", payload);
-
+        const response = await this.$apiPost("/auth/login", payload);
         console.log("response",response);
-
-        localStorage.setItem("access", response.access);
-        localStorage.setItem("refresh", response.refresh);
-        localStorage.setItem("userId", response.user);
+        localStorage.setItem("access", response.accessToken);
+        localStorage.setItem("refresh", response.refreshToken);
+        localStorage.setItem("userId", response.id);
         localStorage.setItem("email", response.email);
-
        this.$router.push({ path: "/dashboard/first-dash" });
       } catch (err) {
         this.error = err.response?.data?.message || "Login failed. Check your credentials.";

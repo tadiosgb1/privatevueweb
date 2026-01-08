@@ -1,43 +1,63 @@
-
 <template>
   <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 text-sm">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl p-6 text-sm">
+
+      <!-- Header -->
       <div class="flex justify-between items-center mb-4 border-b pb-2">
-        <h2 class="text-lg font-semibold text-gray-800 ">Add News </h2>
-        <button @click="$emit('close')" class="text-gray-400 hover:text-gray-600">&times;</button>
+        <h2 class="text-lg font-semibold text-gray-800">Add News</h2>
+        <button @click="$emit('close')" class="text-gray-400 hover:text-gray-600">
+          &times;
+        </button>
       </div>
 
-      <form @submit.prevent="submitForm" class="space-y-4">
-        
-        <div>
-          <label class="block mb-1 text-sm font-medium text-gray-700">Title</label>
-          <input v-model="form.title" type="text" required class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
-        </div>
-        <div>
-          <label class="block mb-1 text-sm font-medium text-gray-700">Content</label>
-          <input v-model="form.content" type="text" required class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
-        </div>
-        <div>
-          <label class="block mb-1 text-sm font-medium text-gray-700">Author</label>
-          <input v-model="form.author" type="text" required class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
-        </div>
-        <div>
-          <label class="block mb-1 text-sm font-medium text-gray-700">Date</label>
-          <input v-model="form.date" type="text" required class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
-        </div>
-        <div>
-          <label class="block mb-1 text-sm font-medium text-gray-700">Category</label>
-          <input v-model="form.category" type="text" required class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
-        </div>
-        <div>
-          <label class="block mb-1 text-sm font-medium text-gray-700">Image</label>
-          <input v-model="form.image" type="text" required class="border border-gray-300 rounded-lg px-4 py-2 text-sm w-full sm:max-w-xs focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm transition duration-150" />
+      <!-- Form -->
+      <form @submit.prevent="submitForm" enctype="multipart/form-data">
+
+        <!-- GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+          <div>
+            <label class="block mb-1 font-medium">Title</label>
+            <input v-model="form.title" type="text" required class="input" />
+          </div>
+
+          <div>
+            <label class="block mb-1 font-medium">Category</label>
+            <select v-model="form.category_id" required class="input">
+              <option value="">Select Category</option>
+              <option v-for="cat in categories" :key="cat.id" :value="cat.id">
+                {{ cat.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label class="block mb-1 font-medium">Content</label>
+            <textarea v-model="form.content" rows="3" required class="input"></textarea>
+          </div>
+
+          <div>
+            <label class="block mb-1 font-medium">Image</label>
+            <input type="file" @change="handleFile($event, 'image')" class="input" />
+          </div>
+
+          <div>
+            <label class="block mb-1 font-medium">Video</label>
+            <input type="file" @change="handleFile($event, 'video')" class="input" />
+          </div>
+
         </div>
 
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" @click="$emit('close')" class="px-4 py-2 border rounded-lg">Cancel</button>
-          <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded-lg">Add</button>
+        <!-- Buttons -->
+        <div class="flex justify-end gap-3 mt-6">
+          <button type="button" @click="$emit('close')" class="btn-secondary">
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary">
+            Add News
+          </button>
         </div>
+
       </form>
     </div>
   </div>
@@ -46,37 +66,87 @@
 <script>
 export default {
   props: { data: Object },
+
   data() {
     return {
       form: {
-        title: this.data?.title || '',
-content: this.data?.content || '',
-author: this.data?.author || '',
-date: this.data?.date || '',
-category: this.data?.category || '',
-image: this.data?.image || ''
-      }
+        title: "",
+        content: "",
+        image: "",
+        video: "",
+        category_id: ""
+      },
+      files: {},
+      categories: []
     };
   },
+
   methods: {
+    handleFile(event, name) {
+      this.files[name] = event.target.files[0];
+    },
+
+    async fetchCategories() {
+      try {
+        const response = await this.$apiGet("/category", {
+          page: 1,
+          page_size: 100
+        });
+
+        // ✅ SAFE HANDLING (important)
+        this.categories = response.data?.data || response.data || [];
+      } catch (e) {
+        console.error("Failed to load categories", e);
+      }
+    },
+
     async submitForm() {
       try {
-        if ("Add" === "Add") {
-        const res= await this.$apiPost("/news", this.form);
-        if(res){
-           this.$root.$refs.toast.showToast('Added successfully', 'success');
-         }
+        const formData = new FormData();
 
-        } else {
-         const res= await this.$apiPut("/news",this.data.id ,this.form);
-         if(res){
-           this.$root.$refs.toast.showToast('Edited successfully', 'success');
-         }
-        }
+        Object.keys(this.form).forEach(key => {
+          formData.append(key, this.form[key]);
+        });
+
+        Object.keys(this.files).forEach(key => {
+          formData.append(key, this.files[key]);
+        });
+
+        await this.$apiPost("/news", formData, {
+          "Content-Type": "multipart/form-data"
+        });
+
+        this.$root.$refs.toast.showToast("News added successfully", "success");
         this.$emit("saved");
         this.$emit("close");
-      } catch (e) { console.error(e); }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  },
+
+  mounted() {
+    this.fetchCategories();
+
+    if (this.data) {
+      Object.keys(this.data).forEach(key => {
+        if (this.form[key] !== undefined) {
+          this.form[key] = this.data[key];
+        }
+      });
     }
   }
-}
+};
 </script>
+
+<style scoped>
+.input {
+  @apply border border-gray-300 rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-green-500 outline-none;
+}
+.btn-primary {
+  @apply px-4 py-2 bg-green-500 text-white rounded-lg;
+}
+.btn-secondary {
+  @apply px-4 py-2 border rounded-lg;
+}
+</style>

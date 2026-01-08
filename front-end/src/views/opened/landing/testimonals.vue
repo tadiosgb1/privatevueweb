@@ -1,98 +1,128 @@
 <template>
-  <section aria-labelledby="testimonials-title" class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <h2 id="testimonials-title" class="text-3xl font-semibold text-gray-900">What our customers say</h2>
-        <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Real outcomes from property managers, owners and maintenance teams who switched to our platform.</p>
+  <section class="py-24 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="text-center mb-20 animate-header">
+        <h2 class="text-orange-600 font-black uppercase tracking-[0.4em] text-xs mb-4">Feedback</h2>
+        <h3 class="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter italic">Trusted Partnerships</h3>
+        <p class="text-slate-500 mt-6 max-w-2xl mx-auto text-lg font-medium">
+          Voices from the leaders who are scaling their businesses using the Ant platform.
+        </p>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <article
-          v-for="(t, i) in testimonials"
-          :key="i"
-          class="flex flex-col h-full rounded-2xl border border-gray-100 p-6 shadow-sm"
-          role="article"
-          :aria-label="`Testimonial from ${t.name}`"
-        >
-          <header class="flex items-start gap-4">
-            <div class="flex-none">
-              <div class="h-12 w-12 flex items-center justify-center rounded-full bg-green-50 text-green-700 font-semibold text-sm">{{ t.initials }}</div>
-            </div>
-            <div class="flex-1">
-              <p class="text-sm font-medium text-gray-900">{{ t.name }}</p>
-              <p class="text-xs text-gray-500">{{ t.role }} — {{ t.company }}</p>
-            </div>
-            <div class="flex-none ml-3 text-green-500" aria-hidden="true">
-              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.17 6A5.002 5.002 0 0 0 2 11v7a2 2 0 0 0 2 2h7a5 5 0 0 0 5-5v-1a5 5 0 0 0-5-5H7.17zM21.17 6A5.002 5.002 0 0 0 16 11v7a2 2 0 0 0 2 2h1.17A5.002 5.002 0 0 0 24 15V9a3 3 0 0 0-2.83-3H21.17z"/>
-              </svg>
-            </div>
-          </header>
+      <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div v-for="i in 3" :key="i" class="h-64 bg-slate-50 rounded-3xl animate-pulse border border-slate-100"></div>
+      </div>
 
-          <div class="mt-4 flex-1">
-            <p class="text-gray-700 leading-relaxed">"{{ t.message }}"</p>
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        <div 
+          v-for="(item, index) in testimonials" 
+          :key="item.id"
+          class="testimonial-card group relative bg-white border border-slate-100 p-10 rounded-[2.5rem] hover:border-orange-200 transition-all duration-700 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] flex flex-col"
+          :style="{ '--delay': `${index * 0.2}s` }"
+        >
+          <div class="absolute top-6 right-8 text-slate-50 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+            <svg class="w-24 h-24 fill-current" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V12C14.017 12.5523 13.5693 13 13.017 13H11.017C10.4647 13 10.017 12.5523 10.017 12V9C10.017 6.79086 11.8079 5 14.017 5H15.017C15.5693 5 16.017 5.44772 16.017 6V7C16.017 7.55228 16.4647 8 17.017 8H18.017C20.2261 8 22.017 9.79086 22.017 12V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM3.01697 21L3.01697 18C3.01697 16.8954 3.9124 16 5.01697 16H8.01697C8.56925 16 9.01697 15.5523 9.01697 15V9C9.01697 8.44772 8.56925 8 8.01697 8H4.01697C3.46468 8 3.01697 8.44772 3.01697 9V12C3.01697 12.5523 2.56925 13 2.01697 13H0.0169678C-0.535317 13 -0.983032 12.5523 -0.983032 12V9C-0.983032 6.79086 0.807823 5 3.01697 5H4.01697C4.56925 5 5.01697 5.44772 5.01697 6V7C5.01697 7.55228 5.46468 8 6.01697 8H7.01697C9.22611 8 11.017 9.79086 11.017 12V15C11.017 18.3137 8.33068 21 5.01697 21H3.01697Z"/></svg>
           </div>
 
-          <footer class="mt-6 flex items-center justify-between">
-            <div class="flex items-center gap-2" aria-hidden="true">
-              <template v-for="n in 5">
-                <svg v-if="n <= Math.round(t.rating)" key="n" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 0 0 .95.69h4.173c.969 0 1.371 1.24.588 1.81l-3.38 2.455a1 1 0 0 0-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.38-2.455a1 1 0 0 0-1.175 0l-3.38 2.455c-.784.57-1.839-.196-1.54-1.118l1.287-3.966a1 1 0 0 0-.364-1.118L2.06 9.393c-.783-.57-.38-1.81.588-1.81h4.173a1 1 0 0 0 .95-.69L9.05 2.927z" />
-                </svg>
-              </template>
+          <div class="flex space-x-1 mb-6">
+            <svg v-for="i in 5" :key="i" class="w-4 h-4 text-orange-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+
+          <div class="relative z-10 flex-grow">
+            <p class="text-lg text-slate-700 leading-relaxed mb-8 font-medium">
+              “{{ item.content }}”
+            </p>
+          </div>
+
+          <div class="flex items-center pt-8 border-t border-slate-50 mt-auto">
+            <div class="relative shrink-0">
+              <img v-if="item.avatar" :src="item.avatar" class="w-14 h-14 rounded-full object-cover shadow-md" />
+              <div 
+                v-else 
+                class="w-14 h-14 rounded-full flex items-center justify-center text-white font-black text-lg shadow-lg"
+                :class="getAvatarColor(index)"
+              >
+                {{ getInitials(item.name) }}
+              </div>
+              <div class="absolute -bottom-1 -right-1 bg-green-500 text-white rounded-full p-1 ring-4 ring-white">
+                <svg class="w-2 h-2 fill-current" viewBox="0 0 20 20"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
+              </div>
             </div>
 
-            <div class="text-xs text-gray-500">Verified customer</div>
-          </footer>
-        </article>
-      </div>
-
-      <div class="mt-10 text-center">
-        <a href="/signup" class="inline-flex items-center gap-3 rounded-full bg-green-500 text-white px-6 py-3 text-sm font-medium shadow hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-300">Start your free trial</a>
+            <div class="ml-4 text-left">
+              <h4 class="text-slate-900 font-black text-base tracking-tight leading-none">{{ item.name }}</h4>
+              <p class="text-orange-600 font-bold text-[10px] uppercase tracking-widest mt-1.5 px-2 py-0.5 bg-orange-50 rounded-md inline-block">
+                {{ item.position }}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-
-const testimonials = ref([
-  {
-    name: 'Tadesse Gebremicheal',
-    initials: 'AY',
-    role: 'Property Manager',
-    company: 'NorthStar Properties',
-    rating: 5,
-    message: 'Since we switched to GreenPMS, maintenance response time dropped by 45% and tenant satisfaction has never been higher.'
-  },
-  {
-    name: 'Bruh Teshome',
-    initials: 'DO',
-    role: 'Owner',
-    company: 'Harbor Rentals',
-    rating: 4.5,
-    message: 'The automation for rent reminders and integrated payments saved us hours every month — highly recommend.'
-  },
-  {
-    name: 'Kalayu Redae',
-    initials: 'LB',
-    role: 'Maintenance Lead',
-    company: 'Citywide Maintenance',
-    rating: 4,
-    message: 'Assigning and tracking jobs is effortless. The photo uploads and status updates keep everyone aligned.'
+<script>
+export default {
+  name: "TestimonialComp",
+  data() { return { testimonials: [], loading: false }; },
+  async mounted() { await this.fetchTestimonials(); },
+  methods: {
+    async fetchTestimonials() {
+      this.loading = true;
+      try {
+        const response = await this.$apiGet('/testimonial', { page: 1, page_size: 10 });
+        this.testimonials = response.data;
+      } catch (err) { console.error(err); } finally { this.loading = false; }
+    },
+    getInitials(name) {
+      if (!name) return "A";
+      const parts = name.trim().split(" ");
+      return parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0][0].toUpperCase();
+    },
+    getAvatarColor(index) {
+      const colors = [
+        'bg-slate-900',
+        'bg-orange-500',
+        'bg-blue-600',
+        'bg-emerald-600'
+      ];
+      return colors[index % colors.length];
+    }
   }
-])
+};
 </script>
 
 <style scoped>
-/* subtle card hover */
-article:hover {
-  transform: translateY(-4px);
-  transition: transform 160ms ease-in-out;
+.testimonial-card {
+  opacity: 0;
+  transform: scale(0.95) translateY(40px);
+  animation: cardReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay);
 }
 
-article { transition: box-shadow 160ms ease-in-out; }
+@keyframes cardReveal {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
 
-article:focus-within { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.08); }
+.animate-header {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Make text wrap beautifully */
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 </style>
