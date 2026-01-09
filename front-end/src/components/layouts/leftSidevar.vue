@@ -92,6 +92,9 @@ export default {
 
       menuItems: [
 
+  
+
+
    
   
 
@@ -130,6 +133,16 @@ export default {
 
          { name: "Services", route:"Service-view", icon:"fas fa-folder", color:"#22c55e" },
 
+
+           { name: "Products", route:"Solutions-view", icon:"fas fa-folder", color:"#22c55e" },
+
+            {
+              name: "Job posts",
+              route: "Jobposts-view",
+              icon: "fas fa-folder",
+              color: "#22c55e"
+            },
+            
          { name: "Teams", route:"Team-view", icon:"fas fa-folder", color:"#22c55e" },
 
    

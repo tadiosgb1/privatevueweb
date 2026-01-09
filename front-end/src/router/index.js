@@ -52,6 +52,52 @@ const routes = [
     meta: { requiresGuest: true },
     children: [
     {
+      path: "solutions",
+      name: "Solutions-view",
+      component: () => import('../views/closed/Solutions/SolutionsView.vue'),
+    },
+    {
+      path: "solutions/add",
+      name: "Solutions-add",
+      component: () => import('../views/closed/Solutions/AddSolutions.vue'),
+    },
+    {
+      path: "solutions/edit/:id",
+      name: "Solutions-edit",
+      component: () => import('../views/closed/Solutions/EditSolutions.vue'),
+      props:true,
+    },
+    {
+      path: "solutions/detail/:id",
+      name: "Solutions-detail",
+      component: () => import('../views/closed/Solutions/SolutionsDetail.vue'),
+      props:true,
+    },
+
+      {
+        path: "jobs",
+        name: "Jobposts-view",
+        component: () => import('../views/closed/JobS/JobpostsView.vue'),
+      },
+      {
+        path: "jobs/add",
+        name: "Jobposts-add",
+        component: () => import('../views/closed/JobS/AddJobposts.vue'),
+      },
+      {
+        path: "jobs/edit/:id",
+        name: "Jobposts-edit",
+        component: () => import('../views/closed/JobS/EditJobposts.vue'),
+        props: true,
+      },
+      {
+        path: "jobs/detail/:id",
+        name: "Jobposts-detail",
+        component: () => import('../views/closed/JobS/JobpostsDetail.vue'),
+        props: true,
+      },
+
+    {
       path: "testimonial",
       name: "Testimonial-view",
       component: () => import('../views/closed/Testimonial/TestimonialView.vue'),
